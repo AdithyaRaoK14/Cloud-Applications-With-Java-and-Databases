@@ -1,0 +1,6 @@
+Explain how Java achieves platform independence through the concepts of Bytecode and JVM  
+What do you mean by dynamic binding? How is it useful to Object Oriented Programming? 
+Discuss the difference in Programming using Procedural languages and Object-Oriented languages 
+Describe inheritance as applied to Object Oriented Programming 
+What do you mean by just in time (JIT) compilation? 
+Discuss various features of Java.

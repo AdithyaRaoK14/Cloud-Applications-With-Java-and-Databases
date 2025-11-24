@@ -1,0 +1,320 @@
+mysql> CREATE DATABASE bank;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| bank               |
+| company            |
+| mysql              |
+| performance_schema |
+| test               |
+| testdb             |
++--------------------+
+7 rows in set (0.00 sec)
+
+mysql> use bank;
+Database changed
+mysql> -- Create the Branch table
+mysql> CREATE TABLE Branch (
+    ->     branchName VARCHAR(255),
+    ->     branchCity VARCHAR(255),
+    ->     assets INT
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> -- Create the Customer table
+mysql> CREATE TABLE Customer (
+    ->     customerName VARCHAR(255),
+    ->     customerStreet VARCHAR(255),
+    ->     customerCity VARCHAR(255)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- Create the Loan table
+mysql> CREATE TABLE Loan (
+    ->     branchName VARCHAR(255),
+    ->     loanNumber VARCHAR(255),
+    ->     amount INT
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> -- Create the Borrower table
+mysql> CREATE TABLE Borrower (
+    ->     customerName VARCHAR(255),
+    ->     loanNumber VARCHAR(255)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- Create the Account table
+mysql> CREATE TABLE Account (
+    ->     branchName VARCHAR(255),
+    ->     accountNumber VARCHAR(255),
+    ->     balance INT
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- Create the Depositor table
+mysql> CREATE TABLE Depositor (
+    ->     customerName VARCHAR(255),
+    ->     accountNumber VARCHAR(255)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- Insert data into Branch table
+mysql> INSERT INTO Branch (branchName, branchCity, assets) VALUES
+    -> ('Downtown', 'Brooklyn', 9000000),
+    -> ('Palo Alto', 'Perryridge', 2100000),
+    -> ('Horseneck', 'Mianus', 1700000),
+    -> ('Horseneck', '400000', 400000),
+    -> ('Round Hill', 'Horseneck', 8000000),
+    -> ('Bennington', '300000', 300000),
+    -> ('North Town', 'Rye', 3700000),
+    -> ('Brooklyn', '7100000');
+ERROR 1136 (21S01): Column count doesn't match value count at row 8
+mysql>
+mysql> -- Insert data into Customer table
+mysql> INSERT INTO Customer (customerName, customerStreet, customerCity) VALUES
+    -> ('Jones', 'Main', 'Harrison'),
+    -> ('Smith', 'North', 'Rye'),
+    -> ('Hayes', 'Main', 'Harrison'),
+    -> ('Curry', 'North', 'Rye'),
+    -> ('Lindsay', 'Park', 'Pittsfield'),
+    -> ('Turner', 'Putnam', 'Stamford'),
+    -> ('Williams', 'Adams', 'Nassau'),
+    -> ('Spring', 'Princeton', 'Pittsfield'),
+    -> ('Johnson', 'Alma', 'Palo Alto'),
+    -> ('Glenn', 'Stand Hill', 'Woodside'),
+    -> ('Brooks', 'Senator', 'Brooklyn'),
+    -> ('Green', 'Walnut', 'Stamford');
+Query OK, 12 rows affected (0.00 sec)
+Records: 12  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- Insert data into Loan table
+mysql> INSERT INTO Loan (branchName, loanNumber, amount) VALUES
+    -> ('Downtown', 'L-17', 1000),
+    -> ('Redwood', 'L-23', 2000),
+    -> ('Perryridge', 'L-15', 1500),
+    -> ('Downtown', 'L-14', 1500),
+    -> ('Mianus', 'L-93', 500),
+    -> ('Round Hill', 'L-11', 900),
+    -> ('Perryridge', 'L-16', 1300);
+Query OK, 7 rows affected (0.01 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- Insert data into Borrower table
+mysql> INSERT INTO Borrower (customerName, loanNumber) VALUES
+    -> ('Jones', 'L-17'),
+    -> ('Smith', 'L-23'),
+    -> ('Hayes', 'L-15'),
+    -> ('Jackson', 'L-14'),
+    -> ('Curry', 'L-93'),
+    -> ('Smith', 'L-11'),
+    -> ('Williams', 'L-17'),
+    -> ('Adams', 'L-16');
+Query OK, 8 rows affected (0.00 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- Insert data into Account table
+mysql> INSERT INTO Account (branchName, accountNumber, balance) VALUES
+    -> ('Downtown', 'A-101', 500),
+    -> ('Mianus', 'A-215', 700),
+    -> ('Perryridge', 'A-102', 400),
+    -> ('Round Hill', 'A-305', 350),
+    -> ('Brighton', 'A-201', 900),
+    -> ('Redwood', 'A-222', 700),
+    -> ('Brighton', 'A-217', 750);
+Query OK, 7 rows affected (0.01 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- Insert data into Depositor table
+mysql> INSERT INTO Depositor (customerName, accountNumber) VALUES
+    -> ('Johnson', 'A-101'),
+    -> ('Smith', 'A-215'),
+    -> ('Hayes', 'A-102'),
+    -> ('Turner', 'A-305'),
+    -> ('Johnson', 'A-201'),
+    -> ('Jones', 'A-217'),
+    -> ('Lindsey', 'A-222');
+Query OK, 7 rows affected (0.00 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> SELECT DISTINCT branchName
+    -> FROM Loan;
++------------+
+| branchName |
++------------+
+| Downtown   |
+| Redwood    |
+| Perryridge |
+| Mianus     |
+| Round Hill |
++------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT loanNumber
+    -> FROM Loan
+    -> WHERE branchName = 'Perryridge' AND amount > 1200;
++------------+
+| loanNumber |
++------------+
+| L-15       |
+| L-16       |
++------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT loanNumber
+    -> FROM Loan
+    -> WHERE branchName = 'Perryridge' AND amount > 90000 AND amount < 100000;
+Empty set (0.00 sec)
+
+mysql> SELECT b.customerName, l.loanNumber
+    -> FROM Borrower b
+    -> JOIN Loan l ON b.loanNumber = l.loanNumber;
++--------------+------------+
+| customerName | loanNumber |
++--------------+------------+
+| Jones        | L-17       |
+| Smith        | L-23       |
+| Hayes        | L-15       |
+| Jackson      | L-14       |
+| Curry        | L-93       |
+| Smith        | L-11       |
+| Williams     | L-17       |
+| Adams        | L-16       |
++--------------+------------+
+8 rows in set (0.01 sec)
+
+mysql>
+mysql> SELECT b.customerName, l.loanNumber
+    -> FROM Borrower b
+    -> JOIN Loan l ON b.loanNumber = l.loanNumber
+    -> WHERE l.branchName = 'Perryridge';
++--------------+------------+
+| customerName | loanNumber |
++--------------+------------+
+| Hayes        | L-15       |
+| Adams        | L-16       |
++--------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT branchName
+    -> FROM Branch
+    -> WHERE assets > (SELECT assets FROM Branch WHERE branchCity = 'Brooklyn');
+Empty set (0.00 sec)
+
+mysql> SELECT branchName
+    -> FROM Branch
+    -> WHERE assets > (SELECT assets FROM Branch WHERE branchCity = 'Brooklyn');
+Empty set (0.00 sec)
+
+mysql> SELECT branchName
+    -> FROM Branch
+    -> WHERE assets > ANY (SELECT assets FROM Branch WHERE branchCity = 'Brooklyn');
+Empty set (0.01 sec)
+
+mysql> INSERT INTO Branch (branchName, branchCity, assets) VALUES
+    -> ('Downtown', 'Brooklyn', 9000000),
+    -> ('Palo Alto', 'Perryridge', 2100000),
+    -> ('Horseneck', 'Mianus', 1700000),
+    -> ('Horseneck', 'Pownal', 400000),
+    -> ('Round Hill', 'Horseneck', 8000000),
+    -> ('Bennington', 'Pownal', 300000),
+    -> ('North Town', 'Rye', 3700000),
+    -> ('Brooklyn', 'Brooklyn', 7100000);
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> SELECT branchName
+    -> FROM Branch
+    -> WHERE assets > ANY (SELECT assets FROM Branch WHERE branchCity = 'Brooklyn');
++------------+
+| branchName |
++------------+
+| Downtown   |
+| Round Hill |
++------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT DISTINCT branchName
+    -> FROM Loan;
++------------+
+| branchName |
++------------+
+| Downtown   |
+| Redwood    |
+| Perryridge |
+| Mianus     |
+| Round Hill |
++------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT loanNumber
+    -> FROM Loan
+    -> WHERE branchName = 'Perryridge' AND amount > 1200;
++------------+
+| loanNumber |
++------------+
+| L-15       |
+| L-16       |
++------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT loanNumber
+    -> FROM Loan
+    -> WHERE branchName = 'Perryridge' AND amount > 90000 AND amount < 100000;
+Empty set (0.00 sec)
+
+mysql> SELECT b.customerName, l.loanNumber
+    -> FROM Borrower b
+    -> JOIN Loan l ON b.loanNumber = l.loanNumber;
++--------------+------------+
+| customerName | loanNumber |
++--------------+------------+
+| Jones        | L-17       |
+| Smith        | L-23       |
+| Hayes        | L-15       |
+| Jackson      | L-14       |
+| Curry        | L-93       |
+| Smith        | L-11       |
+| Williams     | L-17       |
+| Adams        | L-16       |
++--------------+------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT b.customerName, l.loanNumber
+    -> FROM Borrower b
+    -> JOIN Loan l ON b.loanNumber = l.loanNumber
+    -> WHERE l.branchName = 'Perryridge';
++--------------+------------+
+| customerName | loanNumber |
++--------------+------------+
+| Hayes        | L-15       |
+| Adams        | L-16       |
++--------------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT branchName
+    -> FROM Branch
+    -> WHERE assets > ANY (SELECT assets FROM Branch WHERE branchCity = 'Brooklyn');
++------------+
+| branchName |
++------------+
+| Downtown   |
+| Round Hill |
++------------+
+2 rows in set (0.00 sec)
+
+mysql>

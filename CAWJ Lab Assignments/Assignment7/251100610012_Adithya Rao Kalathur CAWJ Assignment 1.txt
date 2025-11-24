@@ -1,0 +1,674 @@
+Microsoft Windows [Version 10.0.26200.7019]
+(c) Microsoft Corporation. All rights reserved.
+
+D:\mysql\mysql\mysql\mysql-5.6.19-winx64\mysql-5.6.19-winx64\bin>mysql -u root
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 1
+Server version: 5.6.19 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2014, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| company            |
+| mysql              |
+| performance_schema |
+| studentdb          |
+| test               |
+| testdb             |
++--------------------+
+7 rows in set (0.01 sec)
+
+mysql> use company;
+Database changed
+mysql> show tables;
++-------------------+
+| Tables_in_company |
++-------------------+
+| department        |
+| dependent         |
+| dept_locations    |
+| employee          |
+| project           |
+| works_on          |
++-------------------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employee
+    -> ;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| John     | B      | Smith   | 123456789 | 1965-01-09 00:00:00 | 731 Fondren, Houston, TX | M    | 999.99 | 333445555 |    5 |
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    | 999.99 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    | 999.99 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    | 999.99 | 333445555 |    5 |
+| James    | E      | Borg    | 888665555 | 1937-11-10 00:00:00 | 450 Stone, Houston, TX   | M    | 999.99 | NULL      |    1 |
+| Jennifer | S      | Wallace | 987654321 | 1941-06-20 00:00:00 | 291 Berry, Bellaire, TX  | F    | 999.99 | 888665555 |    4 |
+| Ahmad    | V      | Jabbar  | 987987987 | 1969-03-29 00:00:00 | 980 Dallas, Houston, TX  | M    | 999.99 | 987654321 |    4 |
+| Alicia   | J      | Zelaya  | 999887777 | 1968-01-19 00:00:00 | 3321 Castle, Spring, TX  | F    | 999.99 | 987654321 |    4 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+8 rows in set (0.01 sec)
+
+mysql> alter table employee modify salary int;
+Query OK, 8 rows affected (0.14 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| John     | B      | Smith   | 123456789 | 1965-01-09 00:00:00 | 731 Fondren, Houston, TX | M    |   1000 | 333445555 |    5 |
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    |   1000 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    |   1000 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    |   1000 | 333445555 |    5 |
+| James    | E      | Borg    | 888665555 | 1937-11-10 00:00:00 | 450 Stone, Houston, TX   | M    |   1000 | NULL      |    1 |
+| Jennifer | S      | Wallace | 987654321 | 1941-06-20 00:00:00 | 291 Berry, Bellaire, TX  | F    |   1000 | 888665555 |    4 |
+| Ahmad    | V      | Jabbar  | 987987987 | 1969-03-29 00:00:00 | 980 Dallas, Houston, TX  | M    |   1000 | 987654321 |    4 |
+| Alicia   | J      | Zelaya  | 999887777 | 1968-01-19 00:00:00 | 3321 Castle, Spring, TX  | F    |   1000 | 987654321 |    4 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+8 rows in set (0.00 sec)
+
+mysql> UPDATE EMPLOYEE
+    -> SET Salary = 30000
+    -> WHERE Essn = '123456789';
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET Salary = 25000
+    -> WHERE Essn = '334455555';
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET Salary = 30000
+    -> WHERE Essn = '898877777';
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET Salary = 40000
+    -> WHERE Essn = '987654321';
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET Salary = 25000
+    -> WHERE Essn = '666684444';
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET Salary = 28000
+    -> WHERE Essn = '453545453';
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET Salary = 56000
+    -> WHERE Essn = '987987987';
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET Salary = 25000
+    -> WHERE Essn = '888665555';
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql> UPDATE EMPLOYEE
+    -> SET super_ssn = 333445555
+    -> WHERE Essn = '123456789';  -- John B. Smith
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET super_ssn = 987654321
+    -> WHERE Essn = '334455555';  -- Franklin T. Wong
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET super_ssn = 888665555
+    -> WHERE Essn = '898877777';  -- Alicia Z. Zelaya
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET super_ssn = 333445555
+    -> WHERE Essn = '987654321';  -- Jennifer S. Wallace
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET super_ssn = 333445555
+    -> WHERE Essn = '666684444';  -- Ramesh K. Narayan
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET super_ssn = 333445555
+    -> WHERE Essn = '453545453';  -- Joyce A. English
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET super_ssn = 987654321
+    -> WHERE Essn = '987987987';  -- Ahmad V. Jabbar
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET super_ssn = NULL
+    -> WHERE Essn = '888665555';  -- James E. Borg (No supervisor listed)
+ERROR 1054 (42S22): Unknown column 'Essn' in 'where clause'
+mysql> UPDATE EMPLOYEE
+    -> SET salary = 30000
+    -> WHERE fname = 'John' AND lname = 'Smith';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET salary = 25000
+    -> WHERE fname = 'Franklin' AND lname = 'Wong';
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET salary = 30000
+    -> WHERE fname = 'Alicia' AND lname = 'Zelaya';
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET salary = 40000
+    -> WHERE fname = 'Jennifer' AND lname = 'Wallace';
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET salary = 25000
+    -> WHERE fname = 'Ramesh' AND lname = 'Narayan';
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET salary = 28000
+    -> WHERE fname = 'Joyce' AND lname = 'English';
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET salary = 56000
+    -> WHERE fname = 'Ahmad' AND lname = 'Jabbar';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE EMPLOYEE
+    -> SET salary = 25000
+    -> WHERE fname = 'James' AND lname = 'Borg';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>  select * from employee;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| John     | B      | Smith   | 123456789 | 1965-01-09 00:00:00 | 731 Fondren, Houston, TX | M    |  30000 | 333445555 |    5 |
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    |  25000 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    |  28000 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    |  25000 | 333445555 |    5 |
+| James    | E      | Borg    | 888665555 | 1937-11-10 00:00:00 | 450 Stone, Houston, TX   | M    |  25000 | NULL      |    1 |
+| Jennifer | S      | Wallace | 987654321 | 1941-06-20 00:00:00 | 291 Berry, Bellaire, TX  | F    |  40000 | 888665555 |    4 |
+| Ahmad    | V      | Jabbar  | 987987987 | 1969-03-29 00:00:00 | 980 Dallas, Houston, TX  | M    |  56000 | 987654321 |    4 |
+| Alicia   | J      | Zelaya  | 999887777 | 1968-01-19 00:00:00 | 3321 Castle, Spring, TX  | F    |  30000 | 987654321 |    4 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT birthdate, address
+    -> FROM EMPLOYEE
+    -> WHERE fname = 'John' AND lname = 'Smith';
+ERROR 1054 (42S22): Unknown column 'birthdate' in 'field list'
+mysql> SELECT bdate, address
+    -> FROM EMPLOYEE
+    -> WHERE fname = 'John' AND lname = 'Smith';
++---------------------+--------------------------+
+| bdate               | address                  |
++---------------------+--------------------------+
+| 1965-01-09 00:00:00 | 731 Fondren, Houston, TX |
++---------------------+--------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT E.fname, E.lname, E.address
+    -> FROM EMPLOYEE E, DEPARTMENT D
+    -> WHERE E.dno = D.dnumber AND D.dname = 'Research';
++----------+---------+--------------------------+
+| fname    | lname   | address                  |
++----------+---------+--------------------------+
+| John     | Smith   | 731 Fondren, Houston, TX |
+| Franklin | Wong    | 638 Voss, Houston, TX    |
+| Joyce    | English | 5631 Rice, Houston, TX   |
+| Ramesh   | Narayan | 975 Fire Oak, Humble, TX |
++----------+---------+--------------------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT P.pnumber, P.dnum, D.mgr_lname, D.mgr_address, D.mgr_bdate
+    -> FROM PROJECT P, DEPARTMENT D
+    -> WHERE P.plocation = 'Stafford' AND P.dnum = D.dnumber;
+ERROR 1054 (42S22): Unknown column 'D.mgr_lname' in 'field list'
+mysql> SELECT P.pnumber, P.dnum, E.lname AS mgr_lname, E.address AS mgr_address, E.bdate AS mgr_bdate
+    -> FROM PROJECT P
+    -> JOIN DEPARTMENT D ON P.dnum = D.dnumber
+    -> JOIN EMPLOYEE E ON D.mgr_ssn = E.ssn
+    -> WHERE P.plocation = 'Stafford';
++---------+------+-----------+-------------------------+---------------------+
+| pnumber | dnum | mgr_lname | mgr_address             | mgr_bdate           |
++---------+------+-----------+-------------------------+---------------------+
+|      10 |    4 | Wallace   | 291 Berry, Bellaire, TX | 1941-06-20 00:00:00 |
+|      30 |    4 | Wallace   | 291 Berry, Bellaire, TX | 1941-06-20 00:00:00 |
++---------+------+-----------+-------------------------+---------------------+
+2 rows in set (0.01 sec)
+
+mysql> SELECT E.fname, E.lname, S.fname AS supervisor_fname, S.lname AS supervisor_lname
+    -> FROM EMPLOYEE E, EMPLOYEE S
+    -> WHERE E.super_ssn = S.ssn;
+ERROR 1054 (42S22): Unknown column 'E.super_ssn' in 'where clause'
+mysql> SELECT E.fname, E.lname, S.fname AS supervisor_fname, S.lname AS supervisor_lname
+    -> FROM EMPLOYEE E
+    -> LEFT JOIN EMPLOYEE S ON E.super_ssn = S.ssn;
+ERROR 1054 (42S22): Unknown column 'E.super_ssn' in 'on clause'
+mysql> SELECT E.fname, E.lname, S.fname AS supervisor_fname, S.lname AS supervisor_lname
+    -> FROM EMPLOYEE E
+    -> LEFT JOIN EMPLOYEE S ON E.super_ssn = S.ssn;
+ERROR 1054 (42S22): Unknown column 'E.super_ssn' in 'on clause'
+mysql> SELECT E.fname, E.lname, S.fname AS supervisor_fname, S.lname AS supervisor_lname
+    -> FROM EMPLOYEE E
+    -> LEFT JOIN EMPLOYEE S ON E.super_ssn = S.ssn;
+ERROR 1054 (42S22): Unknown column 'E.super_ssn' in 'on clause'
+mysql> DESCRIBE EMPLOYEE;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| fname    | varchar(20) | NO   |     | NULL    |       |
+| minint   | char(2)     | YES  |     | NULL    |       |
+| lname    | varchar(10) | YES  |     | NULL    |       |
+| ssn      | char(9)     | NO   | PRI | NULL    |       |
+| bdate    | datetime    | YES  |     | NULL    |       |
+| address  | varchar(30) | YES  |     | NULL    |       |
+| sex      | char(1)     | YES  |     | NULL    |       |
+| salary   | int(11)     | YES  |     | NULL    |       |
+| superssn | char(9)     | YES  | MUL | NULL    |       |
+| dno      | int(11)     | YES  | MUL | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+10 rows in set (0.06 sec)
+
+mysql> SELECT E.fname, E.lname, S.fname AS supervisor_fname, S.lname AS supervisor_lname
+    -> FROM EMPLOYEE E
+    -> LEFT JOIN EMPLOYEE S ON E.superssn = S.ssn;
++----------+---------+------------------+------------------+
+| fname    | lname   | supervisor_fname | supervisor_lname |
++----------+---------+------------------+------------------+
+| John     | Smith   | Franklin         | Wong             |
+| Franklin | Wong    | James            | Borg             |
+| Joyce    | English | Franklin         | Wong             |
+| Ramesh   | Narayan | Franklin         | Wong             |
+| James    | Borg    | NULL             | NULL             |
+| Jennifer | Wallace | James            | Borg             |
+| Ahmad    | Jabbar  | Jennifer         | Wallace          |
+| Alicia   | Zelaya  | Jennifer         | Wallace          |
++----------+---------+------------------+------------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT *
+    -> FROM EMPLOYEE
+    -> WHERE dno = 5;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| John     | B      | Smith   | 123456789 | 1965-01-09 00:00:00 | 731 Fondren, Houston, TX | M    |  30000 | 333445555 |    5 |
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    |  25000 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    |  28000 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    |  25000 | 333445555 |    5 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT salary
+    -> FROM EMPLOYEE
+    -> UNION
+    -> SELECT DISTINCT salary
+    -> FROM EMPLOYEE;
++--------+
+| salary |
++--------+
+|  30000 |
+|  25000 |
+|  28000 |
+|  40000 |
+|  56000 |
++--------+
+5 rows in set (0.05 sec)
+
+mysql> SELECT fname, lname
+    -> FROM EMPLOYEE
+    -> WHERE address = 'Houston, Texas';
+Empty set (0.00 sec)
+
+mysql> SELECT fname, lname
+    -> FROM EMPLOYEE
+    -> WHERE address = 'Houston, Tx';
+Empty set (0.00 sec)
+
+mysql> SELECT fname, lname
+    -> FROM EMPLOYEE
+    -> WHERE address = 'Houston, TX';
+Empty set (0.00 sec)
+
+mysql> SELECT fname, lname
+    -> FROM EMPLOYEE
+    -> WHERE address like '%Houston, TX%';
++----------+---------+
+| fname    | lname   |
++----------+---------+
+| John     | Smith   |
+| Franklin | Wong    |
+| Joyce    | English |
+| James    | Borg    |
+| Ahmad    | Jabbar  |
++----------+---------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT fname, lname
+    -> FROM EMPLOYEE
+    -> WHERE bdate BETWEEN '1950-01-01' AND '1959-12-31';
++----------+-------+
+| fname    | lname |
++----------+-------+
+| Franklin | Wong  |
++----------+-------+
+1 row in set (0.00 sec)
+
+mysql> SELECT E.fname, E.lname, E.salary * 1.1 AS new_salary
+    -> FROM EMPLOYEE E, WORKS_ON W, PROJECT P
+    -> WHERE E.ssn = W.essn AND W.pno = P.pnumber AND P.pname = 'ProductX';
++-------+---------+------------+
+| fname | lname   | new_salary |
++-------+---------+------------+
+| John  | Smith   |    33000.0 |
+| Joyce | English |    30800.0 |
++-------+---------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT fname, lname, salary
+    -> FROM EMPLOYEE
+    -> WHERE dno = 5 AND salary BETWEEN 30000 AND 40000;
++-------+-------+--------+
+| fname | lname | salary |
++-------+-------+--------+
+| John  | Smith |  30000 |
++-------+-------+--------+
+1 row in set (0.00 sec)
+
+mysql> SELECT E.fname, E.lname, P.pname
+    -> FROM EMPLOYEE E, WORKS_ON W, PROJECT P
+    -> WHERE E.ssn = W.essn AND W.pno = P.pnumber
+    -> ORDER BY E.dno, E.lname, E.fname;
++----------+---------+-----------------+
+| fname    | lname   | pname           |
++----------+---------+-----------------+
+| James    | Borg    | Reorganization  |
+| Ahmad    | Jabbar  | Newbenefits     |
+| Ahmad    | Jabbar  | Computerization |
+| Jennifer | Wallace | Reorganization  |
+| Jennifer | Wallace | Newbenefits     |
+| Alicia   | Zelaya  | Newbenefits     |
+| Joyce    | English | ProductX        |
+| Ramesh   | Narayan | ProductZ        |
+| John     | Smith   | ProductY        |
+| John     | Smith   | ProductX        |
+| Franklin | Wong    | Reorganization  |
+| Franklin | Wong    | Computerization |
+| Franklin | Wong    | ProductY        |
+| Franklin | Wong    | ProductZ        |
++----------+---------+-----------------+
+14 rows in set (0.00 sec)
+
+mysql> SELECT DISTINCT P.pnumber
+    -> FROM PROJECT P
+    -> WHERE P.dnum IN (
+    ->     SELECT D.dnumber
+    ->     FROM DEPARTMENT D, EMPLOYEE E
+    ->     WHERE E.lname = 'Smith' AND D.mgr_ssn = E.ssn
+    -> ) OR P.pnumber IN (
+    ->     SELECT W.pno
+    ->     FROM WORKS_ON W, EMPLOYEE E
+    ->     WHERE E.lname = 'Smith' AND E.ssn = W.essn
+    -> );
++---------+
+| pnumber |
++---------+
+|       1 |
+|       2 |
++---------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT fname, lname
+    -> FROM EMPLOYEE
+    -> WHERE salary > ALL (
+    ->     SELECT salary
+    ->     FROM EMPLOYEE
+    ->     WHERE dno = 5
+    -> );
++----------+---------+
+| fname    | lname   |
++----------+---------+
+| Jennifer | Wallace |
+| Ahmad    | Jabbar  |
++----------+---------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT E.fname, E.lname
+    -> FROM EMPLOYEE E, DEPENDENT D
+    -> WHERE E.ssn = D.essn AND E.fname = D.dependent_name AND E.sex = D.sex;
+Empty set (0.00 sec)
+
+mysql> desc dependent;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| Essn           | char(9)     | NO   | PRI | NULL    |       |
+| Dependent_name | varchar(20) | NO   | PRI | NULL    |       |
+| Sex            | char(1)     | YES  |     | NULL    |       |
+| Bdate          | date        | YES  |     | NULL    |       |
+| Relationship   | varchar(15) | YES  |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT E.fname, E.lname
+    -> FROM EMPLOYEE E, DEPENDENT D
+    -> WHERE E.ssn = D.essn
+    ->   AND E.fname = D.dependent_name
+    ->   AND E.sex = D.sex;
+Empty set (0.00 sec)
+
+mysql> SELECT E.fname, E.lname
+    -> FROM EMPLOYEE E, DEPENDENT D
+    -> WHERE E.ssn = D.essn
+    ->   AND E.sex = D.sex;
++----------+-------+
+| fname    | lname |
++----------+-------+
+| John     | Smith |
+| Franklin | Wong  |
++----------+-------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT ssn, fname, lname, sex FROM EMPLOYEE;
++-----------+----------+---------+------+
+| ssn       | fname    | lname   | sex  |
++-----------+----------+---------+------+
+| 123456789 | John     | Smith   | M    |
+| 333445555 | Franklin | Wong    | M    |
+| 453453453 | Joyce    | English | F    |
+| 666884444 | Ramesh   | Narayan | M    |
+| 888665555 | James    | Borg    | M    |
+| 987654321 | Jennifer | Wallace | F    |
+| 987987987 | Ahmad    | Jabbar  | M    |
+| 999887777 | Alicia   | Zelaya  | F    |
++-----------+----------+---------+------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT essn, dependent_name, sex FROM DEPENDENT;
++-----------+----------------+------+
+| essn      | dependent_name | sex  |
++-----------+----------------+------+
+| 123456789 | Alice          | F    |
+| 123456789 | Elizabeth      | F    |
+| 123456789 | Michael        | M    |
+| 333445555 | Alice          | F    |
+| 333445555 | Joy            | F    |
+| 333445555 | Theodore       | M    |
+| 987654321 | Abner          | M    |
++-----------+----------------+------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT E.fname, E.lname
+    -> FROM EMPLOYEE E, DEPENDENT D
+    -> WHERE E.ssn = D.essn
+    ->   AND E.fname = D.dependent_name;
+Empty set (0.00 sec)
+
+mysql> SELECT E.fname, E.lname
+    -> FROM EMPLOYEE E, DEPENDENT D
+    -> WHERE E.ssn = D.essn
+    ->   AND E.sex = D.sex;
++----------+-------+
+| fname    | lname |
++----------+-------+
+| John     | Smith |
+| Franklin | Wong  |
++----------+-------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT fname, lname
+    -> FROM EMPLOYEE
+    -> WHERE ssn NOT IN (SELECT essn FROM DEPENDENT);
++--------+---------+
+| fname  | lname   |
++--------+---------+
+| Joyce  | English |
+| Ramesh | Narayan |
+| James  | Borg    |
+| Ahmad  | Jabbar  |
+| Alicia | Zelaya  |
++--------+---------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT SUM(salary), MAX(salary), MIN(salary), AVG(salary)
+    -> FROM EMPLOYEE;
++-------------+-------------+-------------+-------------+
+| SUM(salary) | MAX(salary) | MIN(salary) | AVG(salary) |
++-------------+-------------+-------------+-------------+
+|      259000 |       56000 |       25000 |  32375.0000 |
++-------------+-------------+-------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(E.salary), MAX(E.salary), MIN(E.salary), AVG(E.salary)
+    -> FROM EMPLOYEE E, DEPARTMENT D
+    -> WHERE E.dno = D.dnumber AND D.dname = 'Research';
++---------------+---------------+---------------+---------------+
+| SUM(E.salary) | MAX(E.salary) | MIN(E.salary) | AVG(E.salary) |
++---------------+---------------+---------------+---------------+
+|        108000 |         30000 |         25000 |    27000.0000 |
++---------------+---------------+---------------+---------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*)
+    -> FROM EMPLOYEE;
++----------+
+| COUNT(*) |
++----------+
+|        8 |
++----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT
+    ->     (SELECT COUNT(*) FROM EMPLOYEE) AS total_employees,
+    ->     (SELECT COUNT(*) FROM EMPLOYEE E, DEPARTMENT D WHERE E.dno = D.dnumber AND D.dname = 'Research') AS research_employees;
++-----------------+--------------------+
+| total_employees | research_employees |
++-----------------+--------------------+
+|               8 |                  4 |
++-----------------+--------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(DISTINCT salary)
+    -> FROM EMPLOYEE;
++------------------------+
+| COUNT(DISTINCT salary) |
++------------------------+
+|                      5 |
++------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT E.fname, E.lname
+    -> FROM EMPLOYEE E
+    -> WHERE E.ssn IN (
+    ->     SELECT essn
+    ->     FROM DEPENDENT
+    ->     GROUP BY essn
+    ->     HAVING COUNT(*) >= 2
+    -> );
++----------+-------+
+| fname    | lname |
++----------+-------+
+| John     | Smith |
+| Franklin | Wong  |
++----------+-------+
+2 rows in set (0.04 sec)
+
+mysql> SELECT D.dnumber, COUNT(E.ssn) AS num_employees, AVG(E.salary) AS avg_salary
+    -> FROM DEPARTMENT D, EMPLOYEE E
+    -> WHERE E.dno = D.dnumber
+    -> GROUP BY D.dnumber;
++---------+---------------+------------+
+| dnumber | num_employees | avg_salary |
++---------+---------------+------------+
+|       1 |             1 | 25000.0000 |
+|       4 |             3 | 42000.0000 |
+|       5 |             4 | 27000.0000 |
++---------+---------------+------------+
+3 rows in set (0.01 sec)
+
+mysql> SELECT P.pnumber, P.pname, COUNT(W.essn) AS num_employees
+    -> FROM PROJECT P
+    -> LEFT JOIN WORKS_ON W ON P.pnumber = W.pno
+    -> GROUP BY P.pnumber, P.pname;
++---------+-----------------+---------------+
+| pnumber | pname           | num_employees |
++---------+-----------------+---------------+
+|       1 | ProductX        |             2 |
+|       2 | ProductY        |             2 |
+|       3 | ProductZ        |             2 |
+|      10 | Computerization |             2 |
+|      20 | Reorganization  |             3 |
+|      30 | Newbenefits     |             3 |
++---------+-----------------+---------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT P.pnumber, P.pname, COUNT(W.essn) AS num_employees_dept_5
+    -> FROM PROJECT P, WORKS_ON W, EMPLOYEE E
+    -> WHERE P.pnumber = W.pno AND W.essn = E.ssn AND E.dno = 5
+    -> GROUP BY P.pnumber, P.pname;
++---------+-----------------+----------------------+
+| pnumber | pname           | num_employees_dept_5 |
++---------+-----------------+----------------------+
+|       1 | ProductX        |                    2 |
+|       2 | ProductY        |                    2 |
+|       3 | ProductZ        |                    2 |
+|      10 | Computerization |                    1 |
+|      20 | Reorganization  |                    1 |
++---------+-----------------+----------------------+
+5 rows in set (0.01 sec)
+
+mysql>

@@ -1,0 +1,789 @@
+Microsoft Windows [Version 10.0.26200.6901]
+(c) Microsoft Corporation. All rights reserved.
+
+D:\mysql\mysql\mysql\mysql-5.6.19-winx64\mysql-5.6.19-winx64\bin>mysql -u root -p
+Enter password: ****
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)
+
+D:\mysql\mysql\mysql\mysql-5.6.19-winx64\mysql-5.6.19-winx64\bin>mysql -u root
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 2
+Server version: 5.6.19 MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2014, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database company;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> create table employee(fname varchar(20) not null, minint char(2), lname varchar(10), ssn char(9) not null,bdate datetime, address varchar(30), sex char(1), salary decimal(5,2),superssn char(9),dno int);
+ERROR 1046 (3D000): No database selected
+mysql> use company;
+Database changed
+mysql> create table employee(fname varchar(20) not null, minint char(2), lname varchar(10), ssn char(9) not null,bdate datetime, address varchar(30), sex char(1), salary decimal(5,2),superssn char(9),dno int);
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> desc employee;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| fname    | varchar(20)  | NO   |     | NULL    |       |
+| minint   | char(2)      | YES  |     | NULL    |       |
+| lname    | varchar(10)  | YES  |     | NULL    |       |
+| ssn      | char(9)      | NO   |     | NULL    |       |
+| bdate    | datetime     | YES  |     | NULL    |       |
+| address  | varchar(30)  | YES  |     | NULL    |       |
+| sex      | char(1)      | YES  |     | NULL    |       |
+| salary   | decimal(5,2) | YES  |     | NULL    |       |
+| superssn | char(9)      | YES  |     | NULL    |       |
+| dno      | int(11)      | YES  |     | NULL    |       |
++----------+--------------+------+-----+---------+-------+
+10 rows in set (0.01 sec)
+
+mysql> alter table employee
+    -> add primary key(ssn);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employee;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| fname    | varchar(20)  | NO   |     | NULL    |       |
+| minint   | char(2)      | YES  |     | NULL    |       |
+| lname    | varchar(10)  | YES  |     | NULL    |       |
+| ssn      | char(9)      | NO   | PRI | NULL    |       |
+| bdate    | datetime     | YES  |     | NULL    |       |
+| address  | varchar(30)  | YES  |     | NULL    |       |
+| sex      | char(1)      | YES  |     | NULL    |       |
+| salary   | decimal(5,2) | YES  |     | NULL    |       |
+| superssn | char(9)      | YES  |     | NULL    |       |
+| dno      | int(11)      | YES  |     | NULL    |       |
++----------+--------------+------+-----+---------+-------+
+10 rows in set (0.00 sec)
+
+mysql> alter tavle employee
+    -> add foreign key(superssn) references employee(ssn);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'tavle employee
+add foreign key(superssn) references employee(ssn)' at line 1
+mysql> alter table employee
+    -> add foreign key(superssn) references employee(ssn);
+Query OK, 0 rows affected (0.10 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employee;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| fname    | varchar(20)  | NO   |     | NULL    |       |
+| minint   | char(2)      | YES  |     | NULL    |       |
+| lname    | varchar(10)  | YES  |     | NULL    |       |
+| ssn      | char(9)      | NO   | PRI | NULL    |       |
+| bdate    | datetime     | YES  |     | NULL    |       |
+| address  | varchar(30)  | YES  |     | NULL    |       |
+| sex      | char(1)      | YES  |     | NULL    |       |
+| salary   | decimal(5,2) | YES  |     | NULL    |       |
+| superssn | char(9)      | YES  | MUL | NULL    |       |
+| dno      | int(11)      | YES  |     | NULL    |       |
++----------+--------------+------+-----+---------+-------+
+10 rows in set (0.01 sec)
+
+mysql> CREATE TABLE DEPARTMENT (
+    ->     Dname           VARCHAR(20) NOT NULL,
+    ->     Dnumber         INT NOT NULL,
+    ->     Mgr_ssn         CHAR(9),
+    ->     Mgr_start_date  DATE,
+    ->     PRIMARY KEY (Dnumber),
+    ->     UNIQUE (Dname),
+    ->     FOREIGN KEY (Mgr_ssn) REFERENCES EMPLOYEE(ssn)
+    ->         ON DELETE SET NULL
+    ->         ON UPDATE CASCADE
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> ALTER TABLE EMPLOYEE
+    -> ADD CONSTRAINT FK_Employee_Department
+    -> FOREIGN KEY (dno) REFERENCES DEPARTMENT(Dnumber)
+    ->     ON DELETE SET NULL
+    ->     ON UPDATE CASCADE;
+Query OK, 0 rows affected (0.11 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE TABLE DEPT_LOCATIONS (
+    ->     Dnumber     INT NOT NULL,
+    ->     Dlocation   VARCHAR(20) NOT NULL,
+    ->     PRIMARY KEY (Dnumber, Dlocation),
+    ->     FOREIGN KEY (Dnumber) REFERENCES DEPARTMENT(Dnumber)
+    ->         ON DELETE CASCADE
+    ->         ON UPDATE CASCADE
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE PROJECT (
+    ->     Pname       VARCHAR(20) NOT NULL,
+    ->     Pnumber     INT NOT NULL,
+    ->     Plocation   VARCHAR(20),
+    ->     Dnum        INT,
+    ->     PRIMARY KEY (Pnumber),
+    ->     UNIQUE (Pname),
+    ->     FOREIGN KEY (Dnum) REFERENCES DEPARTMENT(Dnumber)
+    ->         ON DELETE SET NULL
+    ->         ON UPDATE CASCADE
+    -> );
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> CREATE TABLE WORKS_ON (
+    ->     Essn    CHAR(9) NOT NULL,
+    ->     Pno     INT NOT NULL,
+    ->     Hours   DECIMAL(4,1),
+    ->     PRIMARY KEY (Essn, Pno),
+    ->     FOREIGN KEY (Essn) REFERENCES EMPLOYEE(ssn)
+    ->         ON DELETE CASCADE
+    ->         ON UPDATE CASCADE,
+    ->     FOREIGN KEY (Pno) REFERENCES PROJECT(Pnumber)
+    ->         ON DELETE CASCADE
+    ->         ON UPDATE CASCADE
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE DEPENDENT (
+    ->     Essn            CHAR(9) NOT NULL,
+    ->     Dependent_name  VARCHAR(20) NOT NULL,
+    ->     Sex             CHAR(1),
+    ->     Bdate           DATE,
+    ->     Relationship    VARCHAR(15),
+    ->     PRIMARY KEY (Essn, Dependent_name),
+    ->     FOREIGN KEY (Essn) REFERENCES EMPLOYEE(ssn)
+    ->         ON DELETE CASCADE
+    ->         ON UPDATE CASCADE
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SHOW TABLES;
++-------------------+
+| Tables_in_company |
++-------------------+
+| department        |
+| dependent         |
+| dept_locations    |
+| employee          |
+| project           |
+| works_on          |
++-------------------+
+6 rows in set (0.00 sec)
+
+mysql> DESC employee;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| fname    | varchar(20)  | NO   |     | NULL    |       |
+| minint   | char(2)      | YES  |     | NULL    |       |
+| lname    | varchar(10)  | YES  |     | NULL    |       |
+| ssn      | char(9)      | NO   | PRI | NULL    |       |
+| bdate    | datetime     | YES  |     | NULL    |       |
+| address  | varchar(30)  | YES  |     | NULL    |       |
+| sex      | char(1)      | YES  |     | NULL    |       |
+| salary   | decimal(5,2) | YES  |     | NULL    |       |
+| superssn | char(9)      | YES  | MUL | NULL    |       |
+| dno      | int(11)      | YES  | MUL | NULL    |       |
++----------+--------------+------+-----+---------+-------+
+10 rows in set (0.01 sec)
+
+mysql> DESC department;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| Dname          | varchar(20) | NO   | UNI | NULL    |       |
+| Dnumber        | int(11)     | NO   | PRI | NULL    |       |
+| Mgr_ssn        | char(9)     | YES  | MUL | NULL    |       |
+| Mgr_start_date | date        | YES  |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> DESC dept_locations;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| Dnumber   | int(11)     | NO   | PRI | NULL    |       |
+| Dlocation | varchar(20) | NO   | PRI | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.01 sec)
+
+mysql> DESC project;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| Pname     | varchar(20) | NO   | UNI | NULL    |       |
+| Pnumber   | int(11)     | NO   | PRI | NULL    |       |
+| Plocation | varchar(20) | YES  |     | NULL    |       |
+| Dnum      | int(11)     | YES  | MUL | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> DESC works_on;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| Essn  | char(9)      | NO   | PRI | NULL    |       |
+| Pno   | int(11)      | NO   | PRI | NULL    |       |
+| Hours | decimal(4,1) | YES  |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> DESC dependent;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| Essn           | char(9)     | NO   | PRI | NULL    |       |
+| Dependent_name | varchar(20) | NO   | PRI | NULL    |       |
+| Sex            | char(1)     | YES  |     | NULL    |       |
+| Bdate          | date        | YES  |     | NULL    |       |
+| Relationship   | varchar(15) | YES  |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> INSERT INTO DEPARTMENT (Dname, Dnumber, Mgr_ssn, Mgr_start_date)
+    -> VALUES
+    -> ('Research', 5, '333445555', '1988-05-22'),
+    -> ('Administration', 4, '987654321', '1995-01-01'),
+    -> ('Headquarters', 1, '888665555', '1981-06-19');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`department`, CONSTRAINT `department_ibfk_1` FOREIGN KEY (`Mgr_ssn`) REFERENCES `employee` (`ssn`) ON DELETE SET NULL ON UPDATE CASCADE)
+mysql> INSERT INTO DEPARTMENT (Dname, Dnumber, Mgr_ssn, Mgr_start_date)
+    -> VALUES
+    -> ('Research', 5, '333445555', '1988-05-22'),
+    -> ('Administration', 4, '987654321', '1995-01-01'),
+    -> ('Headquarters', 1, '888665555', '1981-06-19');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`department`, CONSTRAINT `department_ibfk_1` FOREIGN KEY (`Mgr_ssn`) REFERENCES `employee` (`ssn`) ON DELETE SET NULL ON UPDATE CASCADE)
+mysql> INSERT INTO DEPARTMENT (Dname, Dnumber, Mgr_ssn, Mgr_start_date)
+    -> VALUES
+    -> ('Research', 5, 'NULL', '1988-05-22'),
+    -> ('Administration', 4, 'NULL', '1995-01-01'),
+    -> ('Headquarters', 1, 'NULL', '1981-06-19');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`department`, CONSTRAINT `department_ibfk_1` FOREIGN KEY (`Mgr_ssn`) REFERENCES `employee` (`ssn`) ON DELETE SET NULL ON UPDATE CASCADE)
+mysql> INSERT INTO DEPARTMENT (Dname, Dnumber, Mgr_ssn, Mgr_start_date)
+    -> VALUES
+    -> ('Research', 5, NULL, '1988-05-22'),
+    -> ('Administration', 4, NULL, '1995-01-01'),
+    -> ('Headquarters', 1, NULL, '1981-06-19');
+Query OK, 3 rows affected (0.07 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM DEPARTMENT
+    -> ;
++----------------+---------+---------+----------------+
+| Dname          | Dnumber | Mgr_ssn | Mgr_start_date |
++----------------+---------+---------+----------------+
+| Headquarters   |       1 | NULL    | 1981-06-19     |
+| Administration |       4 | NULL    | 1995-01-01     |
+| Research       |       5 | NULL    | 1988-05-22     |
++----------------+---------+---------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> DELETE FROM EMPLOYEE;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', NULL),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', NULL),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', NULL),
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', NULL),
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', NULL),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', NULL),
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', NULL),
+    -> ('James', 'E', 'Borg', '888665555', '1937-11-10', '450 Stone, Houston, TX', 'M', 55000.00, NULL, NULL);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`superssn`) REFERENCES `employee` (`ssn`))
+mysql> DESC EMPLOYEE;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| fname    | varchar(20)  | NO   |     | NULL    |       |
+| minint   | char(2)      | YES  |     | NULL    |       |
+| lname    | varchar(10)  | YES  |     | NULL    |       |
+| ssn      | char(9)      | NO   | PRI | NULL    |       |
+| bdate    | datetime     | YES  |     | NULL    |       |
+| address  | varchar(30)  | YES  |     | NULL    |       |
+| sex      | char(1)      | YES  |     | NULL    |       |
+| salary   | decimal(5,2) | YES  |     | NULL    |       |
+| superssn | char(9)      | YES  | MUL | NULL    |       |
+| dno      | int(11)      | YES  | MUL | NULL    |       |
++----------+--------------+------+-----+---------+-------+
+10 rows in set (0.06 sec)
+
+mysql> DELETE FROM EMPLOYEE;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', 5),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', 5),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', 4),
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', 4),
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', 5),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', 5),
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', 4),
+    -> ('James', 'E', 'Borg', '888665555', '1937-11-10', '450 Stone, Houston, TX', 'M', 55000.00, NULL, 1);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`superssn`) REFERENCES `employee` (`ssn`))
+mysql> DELETE FROM EMPLOYEE;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', '5'),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', '5'),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', '4'),
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', '4'),
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', '5'),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', '5'),
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', '4'),
+    -> ('James', 'E', 'Borg', '888665555', '1937-11-10', '450 Stone, Houston, TX', 'M', 55000.00, NULL, '1');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`superssn`) REFERENCES `employee` (`ssn`))
+mysql> DELETE FROM EMPLOYEE;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', '5'),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', '5'),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', '4'),
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', '4'),
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', '5'),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', '5'),
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', '4'),
+    -> ('James', 'E', 'Borg', '888665555', '1937-11-10', '450 Stone, Houston, TX', 'M', 55000.00,  '1');
+ERROR 1136 (21S01): Column count doesn't match value count at row 8
+mysql> DELETE FROM EMPLOYEE;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', '5'),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', '5'),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', '4'),
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', '4'),
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', '5'),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', '5'),
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', '4'),
+    -> ('James', 'E', 'Borg', '888665555', '1937-11-10', '450 Stone, Houston, TX', 'M', 55000.00,NULL,'1');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`superssn`) REFERENCES `employee` (`ssn`))
+mysql> DELETE FROM EMPLOYEE;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', '5'),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', '5'),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', '4'),
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', '4'),
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', '5'),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', '5'),
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', '4'),
+    -> ('James', 'E', 'Borg', '888665555', '1937-11-10', '450 Stone, Houston, TX', 'M', 55000.00,NULL, '1');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`superssn`) REFERENCES `employee` (`ssn`))
+mysql> SELECT * FROM DEPARTMENT;
++----------------+---------+---------+----------------+
+| Dname          | Dnumber | Mgr_ssn | Mgr_start_date |
++----------------+---------+---------+----------------+
+| Headquarters   |       1 | NULL    | 1981-06-19     |
+| Administration |       4 | NULL    | 1995-01-01     |
+| Research       |       5 | NULL    | 1988-05-22     |
++----------------+---------+---------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> DELETE FROM EMPLOYEE;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', '5'),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', '5'),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', '4'),
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', '4'),
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', '5'),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', '5'),
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', '4'),
+    -> ^Z^Z
+    ->
+    ->
+    ->
+    ->
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 9
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', '5') ;
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`superssn`) REFERENCES `employee` (`ssn`))
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('James', 'E', 'Borg', '888665555', '1937-11-10', '450 Stone, Houston, TX', 'M', 55000.00,NULL, '1');
+Query OK, 1 row affected, 1 warning (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', '4'),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', '5');
+Query OK, 2 rows affected, 2 warnings (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 2
+
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', '5'),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', '5'),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', '4');
+Query OK, 3 rows affected, 3 warnings (0.05 sec)
+Records: 3  Duplicates: 0  Warnings: 3
+
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> VALUES
+    ->
+    ->
+    -> ^Z
+    -> ^Z;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'VALUES' at line 3
+mysql> SELECT * FROM EMPLOYEE;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    | 999.99 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    | 999.99 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    | 999.99 | 333445555 |    5 |
+| James    | E      | Borg    | 888665555 | 1937-11-10 00:00:00 | 450 Stone, Houston, TX   | M    | 999.99 | NULL      |    1 |
+| Jennifer | S      | Wallace | 987654321 | 1941-06-20 00:00:00 | 291 Berry, Bellaire, TX  | F    | 999.99 | 888665555 |    4 |
+| Alicia   | J      | Zelaya  | 999887777 | 1968-01-19 00:00:00 | 3321 Castle, Spring, TX  | F    | 999.99 | 987654321 |    4 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+6 rows in set (0.00 sec)
+
+mysql> DELETE FROM EMPLOYEE;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`company`.`employee`, CONSTRAINT `employee_ibfk_1` FOREIGN KEY (`superssn`) REFERENCES `employee` (`ssn`))
+mysql>
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', '5'),
+    -> ('Franklin', 'T', 'Wong', '333445555', '1955-12-08', '638 Voss, Houston, TX', 'M', 40000.00, '888665555', '5'),
+    -> ('Alicia', 'J', 'Zelaya', '999887777', '1968-01-19', '3321 Castle, Spring, TX', 'F', 25000.00, '987654321', '4'),
+    -> ('Jennifer', 'S', 'Wallace', '987654321', '1941-06-20', '291 Berry, Bellaire, TX', 'F', 43000.00, '888665555', '4'),
+    -> ('Ramesh', 'K', 'Narayan', '666884444', '1962-09-15', '975 Fire Oak, Humble, TX', 'M', 38000.00, '333445555', '5'),
+    -> ('Joyce', 'A', 'English', '453453453', '1972-07-31', '5631 Rice, Houston, TX', 'F', 25000.00, '333445555', '5'),
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', '4'),
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 9
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('Ahmad', 'V', 'Jabbar', '987987987', '1969-03-29', '980 Dallas, Houston, TX', 'M', 25000.00, '987654321', '4');
+Query OK, 1 row affected, 1 warning (0.02 sec)
+
+mysql> SELECT * FROM EMPLOYEE;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    | 999.99 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    | 999.99 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    | 999.99 | 333445555 |    5 |
+| James    | E      | Borg    | 888665555 | 1937-11-10 00:00:00 | 450 Stone, Houston, TX   | M    | 999.99 | NULL      |    1 |
+| Jennifer | S      | Wallace | 987654321 | 1941-06-20 00:00:00 | 291 Berry, Bellaire, TX  | F    | 999.99 | 888665555 |    4 |
+| Ahmad    | V      | Jabbar  | 987987987 | 1969-03-29 00:00:00 | 980 Dallas, Houston, TX  | M    | 999.99 | 987654321 |    4 |
+| Alicia   | J      | Zelaya  | 999887777 | 1968-01-19 00:00:00 | 3321 Castle, Spring, TX  | F    | 999.99 | 987654321 |    4 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+7 rows in set (0.00 sec)
+
+mysql> INSERT INTO DEPT_LOCATIONS (Dnumber, Dlocation)
+    -> VALUES
+    -> (1, 'Houston'),
+    -> (4, 'Stafford'),
+    -> (5, 'Bellaire'),
+    -> (5, 'Sugarland'),
+    -> (5, 'Houston');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO PROJECT (Pname, Pnumber, Plocation, Dnum)
+    -> VALUES
+    -> ('ProductX', 1, 'Bellaire', 5),
+    -> ('ProductY', 2, 'Sugarland', 5),
+    -> ('ProductZ', 3, 'Houston', 5),
+    -> ('Computerization', 10, 'Stafford', 4),
+    -> ('Reorganization', 20, 'Houston', 1),
+    -> ('Newbenefits', 30, 'Stafford', 4);
+Query OK, 6 rows affected (0.02 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO WORKS_ON (Essn, Pno, Hours)
+    -> VALUES
+    -> ('123456789', 1, 32.5),
+    -> ('123456789', 2, 7.5),
+    -> ('666884444', 3, 40.0),
+    -> ('453453453', 1, 20.0),
+    -> ('333445555', 2, 10.0),
+    -> ('333445555', 3, 10.0),
+    -> ('333445555', 10, 10.0),
+    -> ('333445555', 20, 10.0),
+    -> ('999887777', 30, 30.0),
+    -> ('987987987', 10, 35.0),
+    -> ('987987987', 30, 5.0),
+    -> ('987654321', 30, 20.0),
+    -> ('987654321', 20, 15.0),
+    -> ('888665555', 20, NULL);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`works_on`, CONSTRAINT `works_on_ibfk_1` FOREIGN KEY (`Essn`) REFERENCES `employee` (`ssn`) ON DELETE CASCADE ON UPDATE CASCADE)
+mysql> INSERT INTO DEPENDENT (Essn, Dependent_name, Sex, Bdate, Relationship)
+    -> VALUES
+    -> ('333445555', 'Alice', 'F', '1986-04-05', 'Daughter'),
+    -> ('333445555', 'Theodore', 'M', '1983-10-25', 'Son'),
+    -> ('333445555', 'Joy', 'F', '1958-05-03', 'Spouse'),
+    -> ('987654321', 'Abner', 'M', '1942-02-28', 'Spouse'),
+    -> ('123456789', 'Michael', 'M', '1988-01-04', 'Son'),
+    -> ('123456789', 'Alice', 'F', '1988-12-30', 'Daughter'),
+    -> ('123456789', 'Elizabeth', 'F', '1967-05-05', 'Spouse');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`dependent`, CONSTRAINT `dependent_ibfk_1` FOREIGN KEY (`Essn`) REFERENCES `employee` (`ssn`) ON DELETE CASCADE ON UPDATE CASCADE)
+mysql> SELECT * FROM WORKS_ON;
+Empty set (0.00 sec)
+
+mysql> SELECT * FROM PROJECT;
++-----------------+---------+-----------+------+
+| Pname           | Pnumber | Plocation | Dnum |
++-----------------+---------+-----------+------+
+| ProductX        |       1 | Bellaire  |    5 |
+| ProductY        |       2 | Sugarland |    5 |
+| ProductZ        |       3 | Houston   |    5 |
+| Computerization |      10 | Stafford  |    4 |
+| Reorganization  |      20 | Houston   |    1 |
+| Newbenefits     |      30 | Stafford  |    4 |
++-----------------+---------+-----------+------+
+6 rows in set (0.00 sec)
+
+mysql> INSERT INTO DEPENDENT (Essn, Dependent_name, Sex, Bdate, Relationship)
+    -> VALUES
+    -> ('333445555', 'Alice', 'F', '1986-04-05', 'Daughter'),
+    -> ('333445555', 'Theodore', 'M', '1983-10-25', 'Son'),
+    -> ('333445555', 'Joy', 'F', '1958-05-03', 'Spouse'),
+    -> ('987654321', 'Abner', 'M', '1942-02-28', 'Spouse'),
+    -> ('123456789', 'Michael', 'M', '1988-01-04', 'Son'),
+    -> ('123456789', 'Alice', 'F', '1988-12-30', 'Daughter'),
+    -> ('123456789', 'Elizabeth', 'F', '1967-05-05', 'Spouse');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`dependent`, CONSTRAINT `dependent_ibfk_1` FOREIGN KEY (`Essn`) REFERENCES `employee` (`ssn`) ON DELETE CASCADE ON UPDATE CASCADE)
+mysql> INSERT INTO WORKS_ON (Essn, Pno, Hours)
+    -> VALUES
+    -> ('123456789', 1, 32.5),
+    -> ('123456789', 2, 7.5),
+    -> ('666884444', 3, 40.0),
+    -> ('453453453', 1, 20.0),
+    -> ('333445555', 2, 10.0),
+    -> ('333445555', 3, 10.0),
+    -> ('333445555', 10, 10.0),
+    -> ('333445555', 20, 10.0),
+    -> ('999887777', 30, 30.0),
+    -> ('987987987', 10, 35.0),
+    -> ('987987987', 30, 5.0),
+    -> ('987654321', 30, 20.0),
+    -> ('987654321', 20, 15.0),
+    -> ('888665555', 20, NULL);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`works_on`, CONSTRAINT `works_on_ibfk_1` FOREIGN KEY (`Essn`) REFERENCES `employee` (`ssn`) ON DELETE CASCADE ON UPDATE CASCADE)
+mysql> INSERT INTO WORKS_ON (Essn, Pno, Hours)
+    -> VALUES
+    -> ('123456789', 1, 32.5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`works_on`, CONSTRAINT `works_on_ibfk_1` FOREIGN KEY (`Essn`) REFERENCES `employee` (`ssn`) ON DELETE CASCADE ON UPDATE CASCADE)
+mysql> INSERT INTO WORKS_ON VALUES('123456789', 1, 32.5);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`company`.`works_on`, CONSTRAINT `works_on_ibfk_1` FOREIGN KEY (`Essn`) REFERENCES `employee` (`ssn`) ON DELETE CASCADE ON UPDATE CASCADE)
+mysql> SELECT * from employee;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    | 999.99 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    | 999.99 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    | 999.99 | 333445555 |    5 |
+| James    | E      | Borg    | 888665555 | 1937-11-10 00:00:00 | 450 Stone, Houston, TX   | M    | 999.99 | NULL      |    1 |
+| Jennifer | S      | Wallace | 987654321 | 1941-06-20 00:00:00 | 291 Berry, Bellaire, TX  | F    | 999.99 | 888665555 |    4 |
+| Ahmad    | V      | Jabbar  | 987987987 | 1969-03-29 00:00:00 | 980 Dallas, Houston, TX  | M    | 999.99 | 987654321 |    4 |
+| Alicia   | J      | Zelaya  | 999887777 | 1968-01-19 00:00:00 | 3321 Castle, Spring, TX  | F    | 999.99 | 987654321 |    4 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+7 rows in set (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE (fname, minint, lname, ssn, bdate, address, sex, salary, superssn, dno)
+    -> VALUES
+    -> ('John', 'B', 'Smith', '123456789', '1965-01-09', '731 Fondren, Houston, TX', 'M', 30000.00, '333445555', 5);
+Query OK, 1 row affected, 1 warning (0.00 sec)
+
+mysql> SELECT * from employee;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| John     | B      | Smith   | 123456789 | 1965-01-09 00:00:00 | 731 Fondren, Houston, TX | M    | 999.99 | 333445555 |    5 |
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    | 999.99 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    | 999.99 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    | 999.99 | 333445555 |    5 |
+| James    | E      | Borg    | 888665555 | 1937-11-10 00:00:00 | 450 Stone, Houston, TX   | M    | 999.99 | NULL      |    1 |
+| Jennifer | S      | Wallace | 987654321 | 1941-06-20 00:00:00 | 291 Berry, Bellaire, TX  | F    | 999.99 | 888665555 |    4 |
+| Ahmad    | V      | Jabbar  | 987987987 | 1969-03-29 00:00:00 | 980 Dallas, Houston, TX  | M    | 999.99 | 987654321 |    4 |
+| Alicia   | J      | Zelaya  | 999887777 | 1968-01-19 00:00:00 | 3321 Castle, Spring, TX  | F    | 999.99 | 987654321 |    4 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+8 rows in set (0.00 sec)
+
+mysql> INSERT INTO WORKS_ON (Essn, Pno, Hours)
+    -> VALUES
+    -> ('123456789', 1, 32.5),
+    -> ('123456789', 2, 7.5),
+    -> ('666884444', 3, 40.0),
+    -> ('453453453', 1, 20.0),
+    -> ('333445555', 2, 10.0),
+    -> ('333445555', 3, 10.0),
+    -> ('333445555', 10, 10.0),
+    -> ('333445555', 20, 10.0),
+    -> ('999887777', 30, 30.0),
+    -> ('987987987', 10, 35.0),
+    -> ('987987987', 30, 5.0),
+    -> ('987654321', 30, 20.0),
+    -> ('987654321', 20, 15.0),
+    -> ('888665555', 20, NULL);
+Query OK, 14 rows affected (0.01 sec)
+Records: 14  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO DEPENDENT (Essn, Dependent_name, Sex, Bdate, Relationship)
+    -> VALUES
+    -> ('333445555', 'Alice', 'F', '1986-04-05', 'Daughter'),
+    -> ('333445555', 'Theodore', 'M', '1983-10-25', 'Son'),
+    -> ('333445555', 'Joy', 'F', '1958-05-03', 'Spouse'),
+    -> ('987654321', 'Abner', 'M', '1942-02-28', 'Spouse'),
+    -> ('123456789', 'Michael', 'M', '1988-01-04', 'Son'),
+    -> ('123456789', 'Alice', 'F', '1988-12-30', 'Daughter'),
+    -> ('123456789', 'Elizabeth', 'F', '1967-05-05', 'Spouse');
+Query OK, 7 rows affected (0.00 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM DEPARTMENT;
++----------------+---------+---------+----------------+
+| Dname          | Dnumber | Mgr_ssn | Mgr_start_date |
++----------------+---------+---------+----------------+
+| Headquarters   |       1 | NULL    | 1981-06-19     |
+| Administration |       4 | NULL    | 1995-01-01     |
+| Research       |       5 | NULL    | 1988-05-22     |
++----------------+---------+---------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> UPDATE DEPARTMENT
+    -> SET Mgr_ssn = '888665555'
+    -> WHERE Dname = 'Headquarters';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE DEPARTMENT
+    -> SET Mgr_ssn = '987654321'
+    -> WHERE Dname = 'Administration';
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> UPDATE DEPARTMENT
+    -> SET Mgr_ssn = '333445555'
+    -> WHERE Dname = 'Research';
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM DEPARTMENT;
++----------------+---------+-----------+----------------+
+| Dname          | Dnumber | Mgr_ssn   | Mgr_start_date |
++----------------+---------+-----------+----------------+
+| Headquarters   |       1 | 888665555 | 1981-06-19     |
+| Administration |       4 | 987654321 | 1995-01-01     |
+| Research       |       5 | 333445555 | 1988-05-22     |
++----------------+---------+-----------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM EMPLOYEE;
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| fname    | minint | lname   | ssn       | bdate               | address                  | sex  | salary | superssn  | dno  |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+| John     | B      | Smith   | 123456789 | 1965-01-09 00:00:00 | 731 Fondren, Houston, TX | M    | 999.99 | 333445555 |    5 |
+| Franklin | T      | Wong    | 333445555 | 1955-12-08 00:00:00 | 638 Voss, Houston, TX    | M    | 999.99 | 888665555 |    5 |
+| Joyce    | A      | English | 453453453 | 1972-07-31 00:00:00 | 5631 Rice, Houston, TX   | F    | 999.99 | 333445555 |    5 |
+| Ramesh   | K      | Narayan | 666884444 | 1962-09-15 00:00:00 | 975 Fire Oak, Humble, TX | M    | 999.99 | 333445555 |    5 |
+| James    | E      | Borg    | 888665555 | 1937-11-10 00:00:00 | 450 Stone, Houston, TX   | M    | 999.99 | NULL      |    1 |
+| Jennifer | S      | Wallace | 987654321 | 1941-06-20 00:00:00 | 291 Berry, Bellaire, TX  | F    | 999.99 | 888665555 |    4 |
+| Ahmad    | V      | Jabbar  | 987987987 | 1969-03-29 00:00:00 | 980 Dallas, Houston, TX  | M    | 999.99 | 987654321 |    4 |
+| Alicia   | J      | Zelaya  | 999887777 | 1968-01-19 00:00:00 | 3321 Castle, Spring, TX  | F    | 999.99 | 987654321 |    4 |
++----------+--------+---------+-----------+---------------------+--------------------------+------+--------+-----------+------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT * FROM DEPARTMENT;
++----------------+---------+-----------+----------------+
+| Dname          | Dnumber | Mgr_ssn   | Mgr_start_date |
++----------------+---------+-----------+----------------+
+| Headquarters   |       1 | 888665555 | 1981-06-19     |
+| Administration |       4 | 987654321 | 1995-01-01     |
+| Research       |       5 | 333445555 | 1988-05-22     |
++----------------+---------+-----------+----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM DEPT_LOCATIONS;
++---------+-----------+
+| Dnumber | Dlocation |
++---------+-----------+
+|       1 | Houston   |
+|       4 | Stafford  |
+|       5 | Bellaire  |
+|       5 | Houston   |
+|       5 | Sugarland |
++---------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT * FROM PROJECT;
++-----------------+---------+-----------+------+
+| Pname           | Pnumber | Plocation | Dnum |
++-----------------+---------+-----------+------+
+| ProductX        |       1 | Bellaire  |    5 |
+| ProductY        |       2 | Sugarland |    5 |
+| ProductZ        |       3 | Houston   |    5 |
+| Computerization |      10 | Stafford  |    4 |
+| Reorganization  |      20 | Houston   |    1 |
+| Newbenefits     |      30 | Stafford  |    4 |
++-----------------+---------+-----------+------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT * FROM WORKS_ON;
++-----------+-----+-------+
+| Essn      | Pno | Hours |
++-----------+-----+-------+
+| 123456789 |   1 |  32.5 |
+| 123456789 |   2 |   7.5 |
+| 333445555 |   2 |  10.0 |
+| 333445555 |   3 |  10.0 |
+| 333445555 |  10 |  10.0 |
+| 333445555 |  20 |  10.0 |
+| 453453453 |   1 |  20.0 |
+| 666884444 |   3 |  40.0 |
+| 888665555 |  20 |  NULL |
+| 987654321 |  20 |  15.0 |
+| 987654321 |  30 |  20.0 |
+| 987987987 |  10 |  35.0 |
+| 987987987 |  30 |   5.0 |
+| 999887777 |  30 |  30.0 |
++-----------+-----+-------+
+14 rows in set (0.00 sec)
+
+mysql> SELECT * FROM DEPENDENT;
++-----------+----------------+------+------------+--------------+
+| Essn      | Dependent_name | Sex  | Bdate      | Relationship |
++-----------+----------------+------+------------+--------------+
+| 123456789 | Alice          | F    | 1988-12-30 | Daughter     |
+| 123456789 | Elizabeth      | F    | 1967-05-05 | Spouse       |
+| 123456789 | Michael        | M    | 1988-01-04 | Son          |
+| 333445555 | Alice          | F    | 1986-04-05 | Daughter     |
+| 333445555 | Joy            | F    | 1958-05-03 | Spouse       |
+| 333445555 | Theodore       | M    | 1983-10-25 | Son          |
+| 987654321 | Abner          | M    | 1942-02-28 | Spouse       |
++-----------+----------------+------+------------+--------------+
+7 rows in set (0.00 sec)
+
+mysql>

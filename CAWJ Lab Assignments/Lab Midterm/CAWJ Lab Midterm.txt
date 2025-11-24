@@ -1,0 +1,7 @@
+An educational institution wishes to maintain a database of its employees. The database is divided into several classes whose hierarchical relationships are shown in figure. Design the constructors for each class. Application can store any number of employees information (minimum 10 records) 
+
+Implement the following (Menu-driven application). 
+Option for searching for individual employee based on code and name 
+Display employee details based on categories (Supposed to create a sub menu, example: Typist which has a sub menu like regular and casual) 
+Display entire employee details with type of employee. 
+Option for removing an employee from the database and displaying updated employee list. 

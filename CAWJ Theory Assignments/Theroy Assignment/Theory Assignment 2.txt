@@ -1,0 +1,5 @@
+What are various categories of Data Models?  
+Differentiate file processing & database approach  
+Explain a database system environment with a block diagram.  
+Sketch the typical deployment architecture of a cloud application and explain the purpose and functioning of each section 
+Illustrate the important principles to be addressed from the Design Consideration of cloud applications
